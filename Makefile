@@ -55,6 +55,7 @@ sim-waves:
 	nix-shell --run "make -C $(BUILD_DIR) sim-waves"
 
 sim-test:
+	-sh r404_probe.sh || true
 	make sim-run SIMULATOR=icarus BE_IF=IOb
 	make sim-run SIMULATOR=verilator BE_IF=IOb
 	make sim-run SIMULATOR=icarus BE_IF=AXI4
